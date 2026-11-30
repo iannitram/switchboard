@@ -6,7 +6,7 @@ Where: nine files in `app/src/views/`, new `app/src/code-map.test.ts`. `docs/cod
 
 Size: Medium (about 130 changed lines: 59 deleted, about 70 added; 10 files; TypeScript, vitest, Node). This is over the usual limit of 6 files. It is not split further: the owner ruling is one issue per tree. It is reviewed as an oversize change. Not Easy: it edits nine locked test files and adds a new locked test.
 
-Blocked by: nothing. The code map issues that name this one, {{#m-guard}} among them, are blocked by it.
+Order: nothing blocks this issue. The code map issues that name this one, {{#m-guard}} among them, wait for it.
 
 Who writes the locked test: owner ruling (2026-11-26), the builder of this issue writes `app/src/code-map.test.ts` and makes the edits to the nine locked files named in section 1. No other role writes them first. Section 2 is the whole definition of the new tests: the builder adds no rule, drops none and loosens none. The reviewer checks the new test code against the two reading steps (the map, the files on disk), rules R2-R6 and the two numbered tests line by line, and checks the removals against the table in section 1.
 

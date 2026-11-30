@@ -1,14 +1,11 @@
-# Architecture review drafts, 2026-11-26
+# Architecture review, 2026-11-26
 
-These are drafts from the 2026-11-26 architecture review of cards 1-4.
+Records from the 2026-11-26 architecture review of cards 1-4. The 42 issues are filed on GitHub as #516 to #557 (filed 2026-11-29).
 
 - `decisions.md` holds the rulings Q1-Q36 and, at its end, the final key table.
-- `issues/` holds 42 drafted issue bodies. They are NOT yet filed on GitHub.
-- `drafts.json` holds the title, labels, blocked-by keys and reviewer notes for each issue.
+- `numbers.txt` maps each issue key to its GitHub issue number and URL.
+- `issues/` holds the 42 issue bodies as filed, with `{{#key}}` placeholders in place of sibling issue numbers. Use `numbers.txt` to resolve a key.
+- `drafts.json` holds the title, labels and reviewer notes for each issue. Its `blocked_by_keys` are out of date. The `Blocked by:` line in each issue body is the source of truth.
 - `report.html` is the review report.
 
-Notes for filing:
-
-- `{{#key}}` placeholders stand for sibling issue numbers. Fill them in when filing.
-- The reconcile pass that applies rulings Q33-Q36 and the final key table (end of `decisions.md`) was interrupted. Some issue bodies may be half-updated, so re-check each issue against `decisions.md` before filing it.
-- Filing order is the file-name order in `issues/`.
+The issues on GitHub are the live copies. Edit them there, not here.

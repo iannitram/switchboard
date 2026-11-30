@@ -6,7 +6,7 @@ Where: `app/src-tauri/src/it_tickets_tests.rs`, `app/src-tauri/src/loadout_tests
 
 Size: Medium (about 110 changed lines: 28 deleted, about 85 added; 4 files; Rust with the Tauri toolchain; Linux, with the system libraries the CI `app` job installs). Not Easy although it is small: it edits two locked test files and adds a new locked test.
 
-Blocked by: nothing. The code map issues that name this one, {{#m-guard}} among them, are blocked by it.
+Order: nothing blocks this issue. The code map issues that name this one, {{#m-guard}} among them, wait for it.
 
 Who writes the locked test: owner ruling (2026-11-26), the builder of this issue writes `app/src-tauri/src/code_map_tests.rs` and makes the two edits to the locked files named in section 1. No other role writes them first. Section 2 is the whole definition of the new tests: the builder adds no rule, drops none and loosens none. The reviewer checks the new test code against reading rules R1-R6 and the two numbered tests line by line, and checks the removals against the table in section 1.
 

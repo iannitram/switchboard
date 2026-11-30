@@ -1,4 +1,4 @@
-**What:** Give the Budget view one read model in core that returns the answer plus warnings, used by the Tauri commands, the CLI and MCP (owner ruling, 2026-11-26).
+What: Give the Budget view one read model in core that returns the answer plus warnings, used by the Tauri commands, the CLI and MCP (owner ruling, 2026-11-26).
 
 Line numbers below are as the files read at the time of writing; earlier issues move lines in `crates/cli/src/cli.rs` and `crates/cli/src/main.rs`. Find each item by name.
 
@@ -21,13 +21,13 @@ Build this:
 
 Not in this issue: the MCP write tool `budget_refresh` (`WriteCore::budget_refresh` in `crates/cli/src/mcp.rs`) calls `budget::refresh` for the rows alone and stays as it is.
 
-**Where:** `crates/core/src/read/budget.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, `app/src/views/Budget.tsx`, new tests `crates/core/tests/read_budget.rs` and `app/src/views/BudgetWarning.test.tsx`, `docs/code-map.md`. Code map sections: `### budget`, `### cli`, `### mcp`, `### shell`.
+Where: `crates/core/src/read/budget.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, `app/src/views/Budget.tsx`, new tests `crates/core/tests/read_budget.rs` and `app/src/views/BudgetWarning.test.tsx`, `docs/code-map.md`. Code map sections: `### budget`, `### cli`, `### mcp`, `### shell`.
 
-**Size:** Medium (about 170 changed lines in 9 files, tests included; Rust and React). Few lines, but two toolchains and three faces put it over the 6-file aim; it is reviewed as an oversize change.
+Size: Medium (about 170 changed lines in 9 files, tests included; Rust and React). Few lines, but two toolchains and three faces put it over the 6-file aim; it is reviewed as an oversize change.
 
-**Blocked by:** {{#r-reports}} (it edits `crates/core/src/read/mod.rs`, `cli.rs`, `Core::call` and `commands.rs` just before this one; no code is shared with it), {{#r-waiting}} (the warning type, the MCP warnings item, `app/src/WarningLine.tsx`). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
+Blocked by: {{#r-reports}} (it edits `crates/core/src/read/mod.rs`, `cli.rs`, `Core::call` and `commands.rs` just before this one; no code is shared with it), {{#r-waiting}} (the warning type, the MCP warnings item, `app/src/WarningLine.tsx`). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
 
-**Done when:**
+Done when:
 1. `crates/cli/src/cli.rs` and `app/src-tauri/src/commands.rs` no longer call `budget::read_with_claude` or `budget::refresh_with_claude`; they call `switchboard_core::read::budget::load` and `refresh`.
 2. `crates/core/tests/read_budget.rs` shows: the answer serializes with exactly the keys `rows`, `claude` and `warnings`, and `warnings` is empty; a session log that cannot be read is still an error from `load`.
 3. These pass unedited: `crates/cli/tests/budget_cli.rs` (all); the `budget_refresh_` tests in `crates/cli/tests/headless_cli.rs`; `crates/cli/tests/cli_edges.rs` (`budget_and_reports_read_pipeline_repo_from_settings`); `crates/cli/tests/mcp_read.rs` (all); `crates/core/tests/budget_claude.rs`; `crates/core/tests/fd_rating_log.rs`; `crates/core/tests/reports_load.rs`; `app/src/views/Budget.test.tsx`; `app/src/views/BudgetClaude.test.tsx`.

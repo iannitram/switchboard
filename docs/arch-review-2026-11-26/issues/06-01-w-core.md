@@ -1,14 +1,14 @@
-**What:** Add one core module, `crates/core/src/guarded.rs`, that holds the guarded-write sequence the CLI and MCP each carry a copy of today: resolve the repo, ask `rules::guard`, then merge, or file the request in Waiting on you. It returns `CoreError`; the faces only render. This issue adds the module and its tests and changes no face: {{#w-cli}} and {{#w-mcp}} move the faces onto it. Owner ruling (2026-11-26): the core module with repo resolution comes first, and where the two faces drifted the CLI rule wins.
+What: Add one core module, `crates/core/src/guarded.rs`, that holds the guarded-write sequence the CLI and MCP each carry a copy of today: resolve the repo, ask `rules::guard`, then merge, or file the request in Waiting on you. It returns `CoreError`; the faces only render. This issue adds the module and its tests and changes no face: {{#w-cli}} and {{#w-mcp}} move the faces onto it. Owner ruling (2026-11-26): the core module with repo resolution comes first, and where the two faces drifted the CLI rule wins.
 
-**Where:**
+Where:
 - New: `crates/core/src/guarded.rs`, `crates/core/tests/guarded_writes.rs`.
 - Changed: `crates/core/src/lib.rs` (add `pub mod guarded;` to the module list, lines 11-38), `docs/code-map.md` (section `### core-rules`).
 - Read, not changed: `crates/core/src/rules.rs` (`guard`, lines 74-99; `GuardedAction`, `Caller`, `Verdict`), `crates/core/src/waiting.rs` (`guarded_item`, line 185; `LocalItems::add_new`, line 313), `crates/core/src/confirm.rs` (`request_text_for`, line 96; `drop_requests_for`, line 400; `confirm_into`, line 579; `Done`), `crates/core/src/github/snapshot.rs` (`SnapshotStore::load_each`, line 121; `Unreadable`, line 155), `crates/core/src/error.rs` (`CoreError`, lines 135-149).
 - The copies this module replaces, for reference only (do not edit them here): `crates/cli/src/cli.rs` `trait Writes` (89-128), `repo_known` (132-136), `resolve_repo` (141-166), `CliWrites::full_repo` (289-297), `readable_snapshots` (375-387), `write_command` (946-1054), `drop_command` (1063-1116); `crates/cli/src/mcp.rs` `trait WriteCore` (40-86), `CoreWrites::full_repo` (159-186), `guarded_request` (701-735), `guarded_merge` (739-764).
 
-**Size:** Hard (about 480 changed lines in 4 files: about 220 in the module, about 250 of tests; Rust toolchain). It is over the 300-line aim because the module and the tests that pin its rules land together; it is reviewed as an oversize change.
+Size: Hard (about 480 changed lines in 4 files: about 220 in the module, about 250 of tests; Rust toolchain). It is over the 300-line aim because the module and the tests that pin its rules land together; it is reviewed as an oversize change.
 
-**Blocked by:** {{#f-module}} (owner ruling, 2026-11-26: the state-file module lands before the guarded writes; `guarded::file` writes through `LocalItems::add_new`, which {{#f-module}} moves onto that module).
+Blocked by: {{#f-module}} (owner ruling, 2026-11-26: the state-file module lands before the guarded writes; `guarded::file` writes through `LocalItems::add_new`, which {{#f-module}} moves onto that module).
 
 **The interface (settled, do not redesign):**
 
@@ -54,7 +54,7 @@
      - `ToWaiting(text)`: `writes.file(waiting::guarded_item(action, "I was asked from {from} to {request_text}", now))`, then `Ok(Asked::Waiting { refusal: text, filed })`. A filing error is carried in `filed`, not returned, because the CLI prints it and then still refuses with `text`. This holds for every action, a merge included, so a merge sent to Waiting on you links to its PR and asking twice keeps the first item.
    - `from` is the face's own words (`the CLI`, `MCP`); the face passes them.
 
-**Done when:**
+Done when:
 1. `crates/core/src/guarded.rs` exists with exactly the items above, each with a doc comment, under a `//!` header comment that says what the module does, and `crates/core/src/lib.rs` declares `pub mod guarded;`.
 2. `crates/core/tests/guarded_writes.rs` has tests, written against a fake `GuardedWrites` and a temp app data folder, that fail if any of these stops holding:
    - `resolve_repo`: a whole `owner/name` match; a bare name with one owner; a bare name with two owners gives the `matches ... and ...; name it as <owner>/...` refusal with the matches sorted; a name listed twice counts once; an unknown `owner/name` and an unknown bare name give `Ok(None)`.

@@ -1,4 +1,4 @@
-**What:** Give Reports one read model in core that returns the answer plus warnings, used by the Tauri command, the CLI and MCP (owner ruling, 2026-11-26). The visible change: the CLI and MCP also say which chat threads were left out, as the window already does.
+What: Give Reports one read model in core that returns the answer plus warnings, used by the Tauri command, the CLI and MCP (owner ruling, 2026-11-26). The visible change: the CLI and MCP also say which chat threads were left out, as the window already does.
 
 Line numbers below are as the files read at the time of writing; earlier issues move lines in `crates/cli/src/cli.rs` and `crates/cli/src/main.rs`. Find each item by name.
 
@@ -17,13 +17,13 @@ Build this:
 4. Window: the `reports` command calls `switchboard_core::read::reports::load` and still returns `ReportsAnswer { reports, warnings }` with the read's `threads` as the warnings, so the view's wording (`Chat thread <id> was left out: <reason>`) and its tests do not change. The locked `crates/core/tests/reports_load.rs` (`the_reports_command_is_a_thin_call_into_load`, line 469) reads the command's source: its body must still contain `filter: Option<Filter>`, `reports::load(`, `FLEET_STATE_DIR_ENV`, `FaceError::new("reports"` and `record_fleet_error(`. The call `switchboard_core::read::reports::load(` satisfies the second. `app/src/views/Reports.tsx` is not edited: it already shows its warnings where the other views now do.
 5. Code map: one entry line for `crates/core/src/read/reports.rs` under `### reports`, in the map's entry form: `` `<path>` · present · <one sentence> ``, under 400 bytes and with no `#<number>` (the structural code map tests, with the guard {{#m-guard}} turned on, fail a line that breaks this and fail a source file that has no line). Correct any line of `### reports`, `### cli` and `### shell` that this change makes untrue, within the same limits. The new file starts with a `//!` header that says what it is for.
 
-**Where:** `crates/core/src/read/reports.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, new test `crates/core/tests/read_reports.rs`, new tests in `crates/cli/tests/waiting_reports_cli.rs` and `crates/cli/tests/mcp_warnings.rs`, `docs/code-map.md`. Code map sections: `### reports`, `### cli`, `### mcp`, `### shell`.
+Where: `crates/core/src/read/reports.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, new test `crates/core/tests/read_reports.rs`, new tests in `crates/cli/tests/waiting_reports_cli.rs` and `crates/cli/tests/mcp_warnings.rs`, `docs/code-map.md`. Code map sections: `### reports`, `### cli`, `### mcp`, `### shell`.
 
-**Size:** Medium (about 220 changed lines in 9 files, tests included; Rust only). Over the 6-file aim because one read model has three faces and each needs a test; it is reviewed as an oversize change.
+Size: Medium (about 220 changed lines in 9 files, tests included; Rust only). Over the 6-file aim because one read model has three faces and each needs a test; it is reviewed as an oversize change.
 
-**Blocked by:** {{#r-star}} (it edits `crates/core/src/read/mod.rs`, `cli.rs` and `Core::call` just before this one; no code is shared with it), {{#r-waiting}} (the warning type and the MCP warnings item). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
+Blocked by: {{#r-star}} (it edits `crates/core/src/read/mod.rs`, `cli.rs` and `Core::call` just before this one; no code is shared with it), {{#r-waiting}} (the warning type and the MCP warnings item). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
 
-**Done when:**
+Done when:
 1. `crates/cli/src/cli.rs` no longer calls `reports::thread_rows`; the Tauri `reports` command, `load_reports` and `reports_answer` all go through `switchboard_core::read::reports::load`.
 2. `crates/core/tests/read_reports.rs` shows: a thread store with one damaged thread gives the other reports plus one warning whose `file` is `chat thread <id>` for that thread; no data folder gives the reports and no warnings; the filter narrows the reports.
 3. A new test in `crates/cli/tests/waiting_reports_cli.rs` shows `switchboard reports` with a damaged thread exits 0, lists the other reports, and prints `switchboard reports: chat thread <id>: <reason>; left out` on stderr. A new test in `crates/cli/tests/mcp_warnings.rs` shows the MCP `reports` reply names the thread in a second content item.

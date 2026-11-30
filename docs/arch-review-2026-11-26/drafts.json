@@ -12,7 +12,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/01-01-t-core.md",
+            "file": "issues/01-01-t-core.md",
             "blocked_by_keys": [],
             "corrections": "Checked against main at 19e0c65: all 32 function names and line ranges, the 25 locked headers, the 335-line total, the two `use` edits and the three `manifest` helpers are right. The structural-test counts were recomputed with a script following R1-R6 and hold (82 core spans on 62 lines, 1 planned skip at line 338, 58 entry lines, 14 modules rows, 1 reuses row, 6 CLI spans, CLI entry lines 367/376/378, field rule failing on 367 and 376). Fixed: (1) removed the `Blocked by: nothing` line as the template says and moved the independence note into What; (2) the muddled `unit_job.rs` caller list now names `built()` (line 39) and the three tests with their lines; (3) the Not-in-this-issue list wrongly named `gh_snapshot_store.rs` and `roadmap_graph.rs`, which never contain the string `docs/code-map.md`; replaced with the real places (`gh_parse_repo.rs` 84, `unit_land.rs` 55 and 74, `unit_proof.rs` 155/166/176/209, not a 155-215 range); (4) the modules header rule now matches `block_lines` in `crates/core/src/sky/codemap.rs` (line equals `modules:` after trimming trailing whitespace); (5) `manifest` helper line ranges given in full; (6) the bite proof no longer says 'scratch copy' (the tests read the real path): a working-tree change, reverted; (7) Done-when 1 uses `git diff`, not `--stat`, and Done-when 3 states today's baseline (33 files); (8) dropped the promise that a named later issue moves the CLI test to the field rule, since no ruling assigns it; (9) Where no longer says `crates/*/src`. Labels and Medium size kept; oversize is stated."
           },
@@ -24,7 +24,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/01-02-t-tauri.md",
+            "file": "issues/01-02-t-tauri.md",
             "blocked_by_keys": [],
             "corrections": "Checked: both functions at 255-267 and 165-177 (each the end of its file), both locked headers, `commands.rs` mod lines 785-787, the 5 Tauri spans (lines 7, 119, 131, 277, 384), the single entry line 384, 28 deleted lines, `tools/ci.sh app` steps, and the app crate being a workspace member but not a default member. Fixed: (1) removed the `Blocked by: nothing` line per the template, independence note moved into What; (2) the Size line said 'built inside the build container', which is the AppImage build; the test run only needs Linux with the system libraries the CI `app` job installs; (3) the pinned-line column used '(...)' as if it were a quotation; it now describes the lines and gives their map line numbers (354 and 352); (4) Where now names both `### shell` (entry line) and `### it` (pinned lines); (5) 'about line 787' made exact; (6) bite proof reworded from 'scratch copy' to a reverted working-tree change."
           },
@@ -36,7 +36,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/01-03-t-react.md",
+            "file": "issues/01-03-t-react.md",
             "blocked_by_keys": [],
             "corrections": "Checked: all nine test names, line ranges and import line numbers, the nine locked headers, `codeMap` used only in the removed tests, 59 deleted lines, `noUnusedLocals` and `include: [\"src\"]` in `app/tsconfig.json`, no `@types/node` in `app/package-lock.json`, the 15 face spans on 9 lines and entry lines 169 and 172. Fixed: (1) removed the `Blocked by: nothing` line per the template, independence note moved into What; (2) the on-disk rule had a separate special case for the bare `app/src/` span; it is now one rule (a path ending in `/` matches when a key starts with `./<rest>`, with `<rest>` empty); (3) added that the removed test is last in eight files and gave the full name of the Loadout test that stays; (4) bite proof reworded from 'scratch copy' to a reverted working-tree change; (5) the oversize sentence now follows the decisions wording."
           }
@@ -56,7 +56,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-01-m-core.md",
+            "file": "issues/02-01-m-core.md",
             "blocked_by_keys": [
               "t-core",
               "t-react"
@@ -71,7 +71,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-02-m-github.md",
+            "file": "issues/02-02-m-github.md",
             "blocked_by_keys": [
               "t-core",
               "t-react"
@@ -86,7 +86,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-03-m-sky-core.md",
+            "file": "issues/02-03-m-sky-core.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -100,7 +100,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-04-m-sky-face.md",
+            "file": "issues/02-04-m-sky-face.md",
             "blocked_by_keys": [
               "t-core",
               "t-react"
@@ -115,7 +115,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-05-m-bug-waiting-reports.md",
+            "file": "issues/02-05-m-bug-waiting-reports.md",
             "blocked_by_keys": [
               "t-core",
               "t-react"
@@ -130,7 +130,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-06-m-budget.md",
+            "file": "issues/02-06-m-budget.md",
             "blocked_by_keys": [
               "t-core",
               "t-react"
@@ -145,7 +145,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/02-07-m-backup.md",
+            "file": "issues/02-07-m-backup.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -167,7 +167,7 @@
               "size:hard",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-01-m-frontdoor.md",
+            "file": "issues/03-01-m-frontdoor.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -181,7 +181,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-02-m-autopilot.md",
+            "file": "issues/03-02-m-autopilot.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -195,7 +195,7 @@
               "size:hard",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-03-m-runner.md",
+            "file": "issues/03-03-m-runner.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -209,7 +209,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-04-m-it.md",
+            "file": "issues/03-04-m-it.md",
             "blocked_by_keys": [
               "t-core",
               "t-tauri",
@@ -225,7 +225,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-05-m-cli-mcp.md",
+            "file": "issues/03-05-m-cli-mcp.md",
             "blocked_by_keys": [
               "t-core"
             ],
@@ -239,7 +239,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-06-m-shell.md",
+            "file": "issues/03-06-m-shell.md",
             "blocked_by_keys": [
               "m-frontdoor",
               "m-it",
@@ -261,7 +261,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/03-07-m-guard.md",
+            "file": "issues/03-07-m-guard.md",
             "blocked_by_keys": [
               "m-core",
               "m-github",
@@ -294,7 +294,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/04-01-s-musts.md",
+            "file": "issues/04-01-s-musts.md",
             "blocked_by_keys": [],
             "corrections": "`sample_size` is at router.rs line 112, not 110 (`learned_pick` 127 confirmed). The code map place is section `### frontdoor` (heading line 234, statement on line 253), not an entry at line 260. CHANGELOG rulings are at lines 20-27, not 20-29. Removed the false claim that SKY-3 holds the only `#` literal: BAK-3 has `#N` and `owner/name#N`, the cli Musts have `<repo>#<n>`; Done-when now checks for no `#` followed by a digit. Resolved the draft's contradiction on what leaves a cell: every rule stays, only mechanism detail moves to the `//!` header of the implementing file (files named per Must, checked to exist with headers). Line 81 is a paragraph, not a table cell (985 chars); kept in scope as ruled. Gave exact FD-4 wording for SPEC and the map, plus the fallback if the frontdoor section is already one line per file. Dropped a misleading claim that CI checks the map through `sky/codemap.rs`. Stated plainly that header-comment files push the PR past six files (oversize). Removed the empty Blocked by line. Verified: 68 Musts, ten `#<digits>` refs, five table cells over 800."
           },
@@ -306,7 +306,7 @@
               "size:medium",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/04-02-s-dispositions.md",
+            "file": "issues/04-02-s-dispositions.md",
             "blocked_by_keys": [
               "s-musts"
             ],
@@ -320,7 +320,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/04-03-s-roadmap-changelog.md",
+            "file": "issues/04-03-s-roadmap-changelog.md",
             "blocked_by_keys": [
               "s-dispositions"
             ],
@@ -334,7 +334,7 @@
               "size:easy",
               "kind:docs"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/04-04-s-glossary-runner.md",
+            "file": "issues/04-04-s-glossary-runner.md",
             "blocked_by_keys": [],
             "corrections": "`report_unit` and `bug_unit` are arguments of `runner::bug_loop::run_end_to_end`, not functions. Node entry now matches `roadmap::graph::Node` (adds title and type; kind is optional). Run no longer says it ends at `parked` as a terminal state: it ends at a terminal state or a halt (the four `Halt` values). Unit says the same issue is a Star on the sky and that the engine's unit in the bug loop is a report or a bug. Avoid lists grounded in the code: \"workflow\" removed from Spec's Avoid because the code and SPEC call it a workflow spec. Entry text is given in full so an Easy builder decides nothing. Placement fixed (end of file, after Routing). Empty Blocked by line removed. Qwen snippet is the real code map layout text (lines 42-44). Proof part named (`tools/ci.sh lint`)."
           }
@@ -354,7 +354,7 @@
               "size:medium",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-01-f-module.md",
+            "file": "issues/05-01-f-module.md",
             "blocked_by_keys": [
               "m-guard"
             ],
@@ -368,7 +368,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-02-f-held.md",
+            "file": "issues/05-02-f-held.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -382,7 +382,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-03-f-marks.md",
+            "file": "issues/05-03-f-marks.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -396,7 +396,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-04-f-manifest.md",
+            "file": "issues/05-04-f-manifest.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -410,7 +410,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-05-f-settings.md",
+            "file": "issues/05-05-f-settings.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -424,7 +424,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-06-f-runner-state.md",
+            "file": "issues/05-06-f-runner-state.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -438,7 +438,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-07-f-snapshot.md",
+            "file": "issues/05-07-f-snapshot.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -452,7 +452,7 @@
               "size:easy",
               "kind:state"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/05-08-f-autopilot.md",
+            "file": "issues/05-08-f-autopilot.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -474,7 +474,7 @@
               "size:hard",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/06-01-w-core.md",
+            "file": "issues/06-01-w-core.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -488,7 +488,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/06-02-w-cli.md",
+            "file": "issues/06-02-w-cli.md",
             "blocked_by_keys": [
               "w-core"
             ],
@@ -502,7 +502,7 @@
               "size:hard",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/06-03-w-mcp.md",
+            "file": "issues/06-03-w-mcp.md",
             "blocked_by_keys": [
               "w-cli"
             ],
@@ -524,7 +524,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-01-r-waiting.md",
+            "file": "issues/07-01-r-waiting.md",
             "blocked_by_keys": [
               "w-mcp"
             ],
@@ -538,7 +538,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-02-r-sky.md",
+            "file": "issues/07-02-r-sky.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting"
@@ -553,7 +553,7 @@
               "size:easy",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-03-r-constellation.md",
+            "file": "issues/07-03-r-constellation.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting",
@@ -569,7 +569,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-04-r-star.md",
+            "file": "issues/07-04-r-star.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting",
@@ -585,7 +585,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-05-r-reports.md",
+            "file": "issues/07-05-r-reports.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting"
@@ -600,7 +600,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-06-r-budget.md",
+            "file": "issues/07-06-r-budget.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting"
@@ -615,7 +615,7 @@
               "size:medium",
               "kind:wiring"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/07-07-r-errors.md",
+            "file": "issues/07-07-r-errors.md",
             "blocked_by_keys": [
               "w-mcp",
               "r-waiting"
@@ -639,7 +639,7 @@
               "kind:state",
               "after-1.0"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/08-01-x-line-files.md",
+            "file": "issues/08-01-x-line-files.md",
             "blocked_by_keys": [
               "f-module"
             ],
@@ -654,7 +654,7 @@
               "kind:state",
               "after-1.0"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/08-02-x-lock-gaps.md",
+            "file": "issues/08-02-x-lock-gaps.md",
             "blocked_by_keys": [
               "f-module",
               "f-manifest",
@@ -674,7 +674,7 @@
               "kind:wiring",
               "needs-ian"
             ],
-            "file": "docs/arch-review-2026-11-26/issues/08-03-x-fd4-learned-pick.md",
+            "file": "issues/08-03-x-fd4-learned-pick.md",
             "blocked_by_keys": [],
             "corrections": "Checked against main at 19e0c65. Fixed: the draft treated chat.rs:470 and chat.rs:607 as live routing sites, but chat::route_message (chat.rs:457) is called only by tests and takes no data folder, and chat::route_in_thread (chat.rs:590) has no caller; every face (window commands.rs:834, CLI cli_frontdoor.rs:241, MCP mcp_frontdoor.rs:137) reaches ask::ask_on (ask.rs:61), whose router closure at ask.rs:69-71 is the one place to wire. The draft's count of route( test calls ('12 lines across 4 files') was wrong: router::route is called 10 times in 3 test files (fd_route.rs 4, fd_chat_route.rs 3, fd_labeller_small.rs 3; none in fd_answer.rs); the 11 pick_for_kind( lines in fd_pick_for_kind.rs were right. Confirmed and kept: router.rs line ranges (pick_for_kind 64-99, sample_size 112-114, learned_pick 127-180, route 322-348, call sites 259 and 339), the quoted FD-4 Must at SPEC.md:158, fd_learned_pick.rs 17 tests in 241 lines, the other test call lines. Added facts the draft lacked: where the rows come from (reports::thread_rows, joblog::ledger_files/read_ledger/read_all, reports::state_dir and its git worktree list when FLEET_STATE_DIR is unset), the per-ask cost, that a Sticky chat asks the router only when new or moved, and every text that says FD-4 works today (code map :253, :235, :99; SPEC FD-3, FD-9, U11; four doc comments). Rules the builder would otherwise have had to decide are put to the owner as (a) braked Pool, (b) model must still match the abilities index, (c) Claude subscription is a handoff, (d) unreadable ledger does not fail the ask. Done-when split into checkable branches: wired (two new functions with exact signatures, pick_for_kind/route/Seams unchanged, named test cases in a new fd_learned_route.rs, SPEC row and map say present in the same PR) and cut (exact deletions and a grep that must find nothing). Size from real counts: about 260 lines in 5 files if wired; about 380 lines in 11 files, mostly deletions, if cut, stated as reviewed oversize. Labels per the ruling: needs-ian, no after-1.0. Draft wording 'service' for a Pool replaced by Pool. No private detail in the body."
           }

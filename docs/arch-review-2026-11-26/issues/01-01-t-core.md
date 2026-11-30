@@ -8,7 +8,7 @@ Where: `crates/core/tests/` (33 files edited, 1 new), `crates/cli/tests/` (1 new
 
 Size: Medium (about 600 changed lines: about 385 deleted, about 215 added; 35 files; Rust). This is over the usual limit of 300 lines and 6 files. It is not split further: the owner ruling is one issue per tree. It is reviewed as an oversize change. Not Easy: it edits locked test files and adds new locked tests.
 
-Blocked by: nothing. The code map issues ({{#m-core}} to {{#m-guard}}) are blocked by this one.
+Order: nothing blocks this issue. The code map issues ({{#m-core}} to {{#m-guard}}) wait for it.
 
 Who writes the locked tests: owner ruling (2026-11-26), the builder of this issue writes `crates/core/tests/code_map_structure.rs` and `crates/cli/tests/code_map_structure.rs` and makes the edits to the locked files named in section 1. No other role writes them first. Sections 3 and 4 are the whole definition of the new tests: the builder adds no rule, drops none and loosens none. The reviewer checks the new test code against reading rules R1-R6 and the eight numbered tests line by line, and checks the removals against the table in section 1.
 

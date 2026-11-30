@@ -1,4 +1,4 @@
-**What:** Move the Constellation read into core as a read model that returns the answer plus warnings (owner ruling, 2026-11-26).
+What: Move the Constellation read into core as a read model that returns the answer plus warnings (owner ruling, 2026-11-26).
 
 Line numbers below are as the files read at the time of writing; earlier issues move lines in `crates/cli/src/cli.rs` and `crates/cli/src/main.rs`. Find each item by name.
 
@@ -17,13 +17,13 @@ Build this:
 3. MCP reply: the first content item is the serialized `Constellation` exactly as today; warnings ride in the second content item added by {{#r-waiting}}.
 4. Code map: one entry line for `crates/core/src/read/constellation.rs` under `### sky-model`, in the map's entry form: `` `<path>` · present · <one sentence> ``, under 400 bytes and with no `#<number>` (the structural code map tests, with the guard {{#m-guard}} turned on, fail a line that breaks this and fail a source file that has no line). The new file starts with a `//!` header that says what it is for.
 
-**Where:** `crates/core/src/read/constellation.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, new test `crates/core/tests/read_constellation.rs`, `docs/code-map.md`. Code map sections: `### sky-model`, `### mcp`.
+Where: `crates/core/src/read/constellation.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, new test `crates/core/tests/read_constellation.rs`, `docs/code-map.md`. Code map sections: `### sky-model`, `### mcp`.
 
-**Size:** Easy (about 130 changed lines in 6 files; Rust only).
+Size: Easy (about 130 changed lines in 6 files; Rust only).
 
-**Blocked by:** {{#r-sky}} (calls its read model and uses its ledger file list), {{#r-waiting}} (the warning type and the MCP warnings item). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors. The guarded-writes issues, `guarded::resolve_repo` among them, have landed before the first of the seven.
+Blocked by: {{#r-sky}} (calls its read model and uses its ledger file list), {{#r-waiting}} (the warning type and the MCP warnings item). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors. The guarded-writes issues, `guarded::resolve_repo` among them, have landed before the first of the seven.
 
-**Done when:**
+Done when:
 1. `crates/cli/src/cli.rs` has no `constellation_answer`; `Core::call` uses `switchboard_core::read::constellation::load`.
 2. `crates/core/tests/read_constellation.rs` has four tests showing: a bare repo name and `owner/name` both find the Constellation; an unknown repo gives `constellation` `None` with `no_snapshot` false; no snapshot gives `no_snapshot` true; a corrupt snapshot file of another repo gives the asked Constellation plus a warning whose `file` is that file's path.
 3. These pass unedited: `crates/cli/tests/sky_github_cli.rs` (`star_and_the_mcp_constellation_agree_on_the_job_in_flight`, `the_job_in_flight_is_found_through_pipeline_repo_in_the_settings`); `crates/cli/tests/mcp_read.rs` (all); the in-file test `unknown_tool_repo_and_star_are_errors` in `crates/cli/src/main.rs`.

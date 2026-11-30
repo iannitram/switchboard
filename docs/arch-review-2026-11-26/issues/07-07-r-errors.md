@@ -1,4 +1,4 @@
-**What:** Move the errors read (Fleet errors and open IT tickets) into core as one read model that returns the answer plus warnings, used by the Tauri command, the CLI and MCP (owner ruling, 2026-11-26). This is the last of the seven read-model issues.
+What: Move the errors read (Fleet errors and open IT tickets) into core as one read model that returns the answer plus warnings, used by the Tauri command, the CLI and MCP (owner ruling, 2026-11-26). This is the last of the seven read-model issues.
 
 Line numbers below are as the files read at the time of writing; earlier issues move lines in `crates/cli/src/cli.rs` and `crates/cli/src/main.rs`. Find each item by name.
 
@@ -21,13 +21,13 @@ Build this:
    - `app/src/App.tsx` shows `WarningLine` directly above `ErrorBanner`. With no warnings it renders no element (the locked `App.wired.test.tsx` asserts there is no `status` role on a quiet window).
 5. Code map: one entry line for `crates/core/src/read/errors.rs` under `### core-fleet-errors`, in the map's entry form: `` `<path>` · present · <one sentence> ``, under 400 bytes and with no `#<number>` (the structural code map tests, with the guard {{#m-guard}} turned on, fail a line that breaks this and fail a source file that has no line). Correct any line of `### core-fleet-errors`, `### it`, `### cli` and `### shell` that this change makes untrue, within the same limits. The new file starts with a `//!` header that says what it is for.
 
-**Where:** `crates/core/src/read/errors.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, `app/src-tauri/src/fleet_errors_disk_tests.rs` (one added test), `app/src/core.ts`, `app/src/App.tsx`, new tests `crates/core/tests/read_errors.rs` and `app/src/AppWarning.test.tsx`, a new test in `crates/cli/tests/mcp_warnings.rs`, `docs/code-map.md`. Code map sections: `### core-fleet-errors`, `### it`, `### cli`, `### mcp`, `### shell`.
+Where: `crates/core/src/read/errors.rs` (new), `crates/core/src/read/mod.rs`, `crates/cli/src/cli.rs`, `crates/cli/src/main.rs`, `app/src-tauri/src/commands.rs`, `app/src-tauri/src/fleet_errors_disk_tests.rs` (one added test), `app/src/core.ts`, `app/src/App.tsx`, new tests `crates/core/tests/read_errors.rs` and `app/src/AppWarning.test.tsx`, a new test in `crates/cli/tests/mcp_warnings.rs`, `docs/code-map.md`. Code map sections: `### core-fleet-errors`, `### it`, `### cli`, `### mcp`, `### shell`.
 
-**Size:** Medium (about 290 changed lines in 12 files, tests included; Rust and React). Over the 6-file aim because one read model has three faces and each needs a test; it is reviewed as an oversize change.
+Size: Medium (about 290 changed lines in 12 files, tests included; Rust and React). Over the 6-file aim because one read model has three faces and each needs a test; it is reviewed as an oversize change.
 
-**Blocked by:** {{#r-budget}} (the read-model issue before this one; with the six before it landed, the two cli.rs helpers have no other caller), {{#r-waiting}} (the warning type, the snapshots helper, the MCP warnings item, `app/src/WarningLine.tsx`). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
+Blocked by: {{#r-budget}} (the read-model issue before this one; with the six before it landed, the two cli.rs helpers have no other caller), {{#r-waiting}} (the warning type, the snapshots helper, the MCP warnings item, `app/src/WarningLine.tsx`). Owner ruling (2026-11-26): the seven read-model issues land one at a time in the order waiting, sky, constellation, star, reports, budget, errors.
 
-**Done when:**
+Done when:
 1. `crates/cli/src/cli.rs` has no `struct ErrorsAnswer`, no `errors_answer`, no `fn snapshots` and no `fn warn_unreadable`; the CLI, `Core::call` and commands.rs use `switchboard_core::read::errors::load`.
 2. `crates/core/tests/read_errors.rs` shows: a damaged line in `fleet-errors.jsonl` gives the good records, `skipped_lines` 1 and one warning whose `file` ends in `fleet-errors.jsonl`; a corrupt snapshot file gives the other repos' open IT tickets plus a warning whose `file` is that file's path; no snapshot gives no tickets and no error; `to_json` has exactly the keys `fleet_errors`, `skipped_lines` and `it_tickets`.
 3. These pass unedited: `crates/cli/tests/errors_cli.rs` (all seven); `crates/core/tests/fleet_errors_store.rs`; the seven existing tests of `app/src-tauri/src/fleet_errors_disk_tests.rs`; `app/src/ErrorBanner.test.tsx`; `app/src/App.wired.test.tsx`; `app/src/App.test.tsx`; `app/src/App.held.test.tsx`.
